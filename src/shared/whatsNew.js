@@ -13,6 +13,22 @@
 
 export const WHATS_NEW = [
   {
+    version: '0.9.4',
+    date: '2026-11-28',
+    titlu: 'Câmpuri mai clare și notificări mai liniștite',
+    items: [
+      { tip: 'imbunatatit', text: 'Textul scris în câmpuri folosește acum același font ca restul aplicației.' },
+      { tip: 'imbunatatit', text: 'Exemplele din câmpurile goale încep cu „ex:”, ca să nu pară valori reale.' },
+      { tip: 'imbunatatit', text: 'Sumele apar peste tot în același format (de ex. 1 356,00 lei), iar „lei” nu mai trece pe rândul următor.' },
+      { tip: 'imbunatatit', text: 'Câmpurile completate greșit sunt acum marcate vizibil cu roșu.' },
+      { tip: 'imbunatatit', text: 'Notificările apar deasupra barei de jos și nu mai acoperă butonul „Finalizează fișa”.' },
+      { tip: 'imbunatatit', text: 'Indicatorul de salvare automată rămâne liniștit: nu mai clipește la fiecare salvare.' },
+      { tip: 'imbunatatit', text: 'O actualizare este anunțată o singură dată, cu butonul „Mai târziu” dacă nu vrei să o faci acum.' },
+      { tip: 'imbunatatit', text: 'Fișele recente se deschid cu un clic pe card, iar acțiunile apar când treci cu mouse-ul peste ele.' },
+      { tip: 'imbunatatit', text: 'Rezultatele din Ctrl+K sunt mai compacte: vezi mai multe fișe deodată.' }
+    ]
+  },
+  {
     version: '0.9.3',
     date: '2026-11-05',
     titlu: 'Actualizare de siguranță',
