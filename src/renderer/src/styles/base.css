@@ -76,6 +76,15 @@ button,
   transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 
+/* Controalele de formular mostenesc fontul aplicatiei (altfel textul scris
+   apare in fontul de sistem). */
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
 /* Un singur inel de focus pentru toata aplicatia. */
 button:focus-visible,
 input:focus-visible,

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Icon from '../components/Icon'
 import { formatLei } from '../format'
 import { getBackupChip } from '../fisaModel'
@@ -22,6 +22,16 @@ export default function ReleaseBar({
 }) {
   const savedTime = savedAt ? savedAt.toLocaleTimeString('ro-RO', { hour: '2-digit', minute: '2-digit' }) : ''
   const backupChip = getBackupChip(backupStatus)
+  // Cat timp salvarea dureaza putin, chip-ul ramane pe "Salvat HH:MM"; spinner-ul apare doar peste 400 ms.
+  const [slowSave, setSlowSave] = useState(false)
+  useEffect(() => {
+    if (saveState !== 'saving') {
+      setSlowSave(false)
+      return undefined
+    }
+    const t = setTimeout(() => setSlowSave(true), 400)
+    return () => clearTimeout(t)
+  }, [saveState])
   return (
     <div className="release-bar">
       <div className="release-total">
@@ -33,10 +43,15 @@ export default function ReleaseBar({
           <Icon name="refresh" size={13} /> Nesalvat! Se reîncearcă…
         </span>
       ) : (
-        <span className={`chip autosave-status ${saveState === 'saved' ? 'saved' : ''}`}>
-          {saveState === 'saving' && (
+        <span className={`chip autosave-status ${saveState === 'saved' ? 'saved' : saveState === 'saving' && savedTime ? 'saved-pending' : ''}`}>
+          {saveState === 'saving' && !savedTime && slowSave && (
             <>
               <Icon name="loader" size={13} className="spin" /> Se salvează...
+            </>
+          )}
+          {saveState === 'saving' && savedTime && (
+            <>
+              <Icon name={slowSave ? 'loader' : 'check'} size={13} className={slowSave ? 'spin' : ''} /> Salvat {savedTime}
             </>
           )}
           {saveState === 'saved' && (

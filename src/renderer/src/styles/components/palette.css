@@ -23,7 +23,7 @@
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-lg);
   overflow: hidden;
-  animation: palette-in 120ms ease-out;
+  animation: palette-in 140ms ease-out;
 }
 
 .palette:focus {
@@ -190,12 +190,18 @@
   font-family: var(--font-body);
 }
 
+.palette-row:has(.palette-fisa-actions) {
+  flex-wrap: wrap;
+  row-gap: var(--space-1);
+}
+
 .palette-fisa-main {
   flex: 1;
   min-width: 0;
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  flex-flow: row wrap;
+  align-items: baseline;
+  gap: 2px var(--space-3);
 }
 
 .palette-fisa-main strong {
@@ -209,16 +215,18 @@
   color: var(--text-muted);
 }
 
+/* Actiunile stau pe un singur rand, sub informatii, nu stivuite. */
 .palette-fisa-actions {
+  flex: 0 0 100%;
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  flex-flow: row wrap;
+  gap: var(--space-1) var(--space-2);
 }
 
 .palette-fisa-actions button {
   --btn-min-h: 0;
   font-size: var(--fs-xs);
-  padding: 6px var(--space-3);
+  padding: 3px var(--space-2);
 }
 
 .palette mark {

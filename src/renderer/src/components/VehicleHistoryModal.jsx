@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { calcTotaluri, reduceriDinFisa } from '../../../shared/calculations'
 import Modal from './Modal'
+import { formatLei } from '../format'
 
 function formatData(dataISO) {
   const datePart = String(dataISO || '').slice(0, 10)
@@ -90,7 +91,7 @@ export default function VehicleHistoryModal({
                   <span>{denumiri.length > 0 ? denumiri.join(', ') : 'Fără piese/lucrări'}</span>
                 </div>
                 <div className="search-result-meta">
-                  <span>{t.totalFinal.toFixed(2)} lei</span>
+                  <span>{formatLei(t.totalFinal)}</span>
                 </div>
                 <div className="search-result-actions">
                   <button type="button" onClick={() => onOpenPdf(fisa._file)}>

@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { calcTotaluri, foldForMatch, reduceriDinFisa } from '../../../shared/calculations'
+import { formatLei } from '../format'
 import { PRESETS, hasRange, presetRange } from '../../../shared/dateRange'
 import useDialog from '../hooks/useDialog'
 import { openShortcutsHelp } from '../hooks/useShortcuts'
@@ -343,7 +344,7 @@ export default function CommandPalette({
         </div>
         <div className="palette-row-meta">
           <span>{formatData(f.data)}</span>
-          <span>{t.totalFinal.toFixed(2)} lei</span>
+          <span>{formatLei(t.totalFinal)}</span>
         </div>
         <div className="palette-fisa-actions">
           <button type="button" tabIndex={ti} onClick={stop(() => onOpenPdf?.(f._file))}>

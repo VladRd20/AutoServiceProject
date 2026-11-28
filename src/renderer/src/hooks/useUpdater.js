@@ -8,6 +8,8 @@ export default function useUpdater({ showToast }) {
   const [updateInfo, setUpdateInfo] = useState({ status: 'idle' })
   const [updateFlash, setUpdateFlash] = useState(null) // 'no-update' | 'error' - dispare singur dupa cateva secunde
   const [checkingUpdates, setCheckingUpdates] = useState(false)
+  // "Mai târziu": ascunde bannerul pe durata sesiunii; atunci apar pastila din bara de sus si punctul de la Setari.
+  const [bannerDismissed, setBannerDismissed] = useState(false)
 
   useEffect(() => {
     const unsubscribe = window.serviceAuto.app.onUpdateEvent((evt) => {
@@ -27,6 +29,7 @@ export default function useUpdater({ showToast }) {
         setUpdateInfo((info) => ({ ...info, status: 'downloading', percent: evt.percent }))
       } else if (evt.type === 'downloaded') {
         setUpdateInfo({ status: 'downloaded', version: evt.version })
+        setBannerDismissed(false) // gata de instalat = semnal nou, bannerul reapare
       }
 
       // O eroare in timpul DESCARCARII se arata mereu (utilizatorul a cerut descarcarea).
@@ -81,8 +84,14 @@ export default function useUpdater({ showToast }) {
   // gata de instalat) si face exact actiunea potrivita; verificarea manuala e in Setari.
   const updateActionable = ['available', 'downloading', 'downloaded'].includes(updateInfo.status)
 
+  const bannerVisible = updateActionable && !bannerDismissed
+  const pillVisible = updateActionable && bannerDismissed
+
   return {
     updateInfo,
+    bannerVisible,
+    pillVisible,
+    dismissBanner: () => setBannerDismissed(true),
     checkingUpdates,
     updateBtn: getUpdateButtonState(),
     updateActionable,

@@ -124,6 +124,14 @@
   height: 16px;
 }
 
+/* Camp invalid: acelasi marcaj pe care il promite toast-ul ("evidentiate cu rosu"). */
+body input[aria-invalid='true'],
+body select[aria-invalid='true'],
+body textarea[aria-invalid='true'] {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+
 .autocomplete {
   position: relative;
   width: 100%;

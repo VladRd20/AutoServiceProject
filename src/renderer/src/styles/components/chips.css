@@ -37,7 +37,13 @@
   white-space: nowrap;
 }
 
-.autosave-status.saved {
+.autosave-status {
+  min-width: 118px;
+  justify-content: center;
+}
+
+.autosave-status.saved,
+.autosave-status.saved-pending {
   background: var(--success-bg);
   border-color: var(--success-border);
   color: var(--success-ink);

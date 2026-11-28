@@ -38,7 +38,7 @@ export default function useRelease({
     const { valid, errors: localErrors } = validateFisa(fisa)
     setErrors(localErrors)
     if (!valid) {
-      showToast('error', 'Fișa conține câmpuri incomplete sau invalide. Verifică câmpurile evidențiate cu roșu.')
+      showToast('error', 'Fișa conține câmpuri incomplete sau invalide. Verifică câmpurile evidențiate cu roșu.', null, { duration: 6000 })
       focusFirstInvalid()
       return
     }

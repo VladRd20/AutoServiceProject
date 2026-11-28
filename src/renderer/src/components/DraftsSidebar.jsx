@@ -140,37 +140,55 @@ function DraftsSidebar({
         {recentFise.length === 0 && <p className="hint">Nicio fișă finalizată încă.</p>}
         <ul className="recent-list">
           {recentFise.map((f) => (
-            <li key={f._file}>
-              <div className="recent-info">
-                <span className="draft-row">
-                  <strong className="plate-sm">{f.auto?.nrInmatriculare || 'Fără număr'}</strong>
-                  <em>{formatLei(totalFisa(f))}</em>
+            <li key={f._file} className="recent-card">
+              <button
+                type="button"
+                className="recent-open"
+                title="Deschide fișa în program (la finalizare, înlocuiește această fișă - nu creează una nouă)"
+                aria-label={`Deschide ${f.auto?.nrInmatriculare || 'fișa'}`}
+                onClick={() => onEditRecent(f)}
+              >
+                <span className="recent-info">
+                  <span className="draft-row">
+                    <strong className="plate-sm">{f.auto?.nrInmatriculare || 'Fără număr'}</strong>
+                    <em>{formatLei(totalFisa(f))}</em>
+                  </span>
+                  <span>
+                    {f.client?.nume || 'Fără nume'} · {formatData(f.data)}
+                    {f.nr && <span className="fisa-nr">#{f.nr}</span>}
+                  </span>
                 </span>
-                <span>
-                  {f.client?.nume || 'Fără nume'} · {formatData(f.data)}
-                  {f.nr && <span className="fisa-nr">#{f.nr}</span>}
-                </span>
-              </div>
+              </button>
               <div className="recent-actions">
                 <button
                   type="button"
                   title="Editează (la finalizare, înlocuiește această fișă - nu creează una nouă)"
-                  aria-label="Editează"
+                  aria-label={`Editează ${f.auto?.nrInmatriculare || 'fișa'}`}
                   onClick={() => onEditRecent(f)}
                 >
                   <Icon name="edit" size={14} />
                 </button>
-                <button type="button" title="Deschide PDF" aria-label="Deschide PDF" onClick={() => onOpenPdf(f._file)}>
+                <button
+                  type="button"
+                  title="Deschide PDF"
+                  aria-label={`Deschide PDF ${f.auto?.nrInmatriculare || ''}`.trim()}
+                  onClick={() => onOpenPdf(f._file)}
+                >
                   <Icon name="file" size={14} />
                 </button>
-                <button type="button" title="Printează" aria-label="Printează" onClick={() => onPrintPdf(f._file)}>
+                <button
+                  type="button"
+                  title="Printează"
+                  aria-label={`Printează ${f.auto?.nrInmatriculare || ''}`.trim()}
+                  onClick={() => onPrintPdf(f._file)}
+                >
                   <Icon name="printer" size={14} />
                 </button>
                 <button
                   type="button"
                   className="danger-hover"
                   title="Șterge (mută în coș)"
-                  aria-label="Șterge fișa finalizată"
+                  aria-label={`Șterge fișa finalizată ${f.auto?.nrInmatriculare || ''}`.trim()}
                   disabled={busyRef.current.has(f._file)}
                   onClick={() => handleDeleteFinalized(f._file)}
                 >

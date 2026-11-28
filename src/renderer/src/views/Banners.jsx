@@ -72,6 +72,8 @@ export default function Banners({
   storeWarnings,
   onDismissStoreWarnings,
   updateInfo,
+  showUpdateBanner,
+  onDismissUpdate,
   onDownload,
   onInstall
 }) {
@@ -96,12 +98,13 @@ export default function Banners({
       )}
       {storeWarnings && <StoreWarningBanner warnings={storeWarnings} onDismiss={onDismissStoreWarnings} />}
       <UpdateBanner
-        status={updateInfo.status}
+        status={showUpdateBanner ? updateInfo.status : 'idle'}
         version={updateInfo.version}
         notes={updateInfo.notes}
         percent={updateInfo.percent}
         onDownload={onDownload}
         onInstall={onInstall}
+        onLater={onDismissUpdate}
       />
     </>
   )

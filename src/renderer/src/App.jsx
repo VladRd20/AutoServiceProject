@@ -158,7 +158,7 @@ export default function App({ readOnly = false, onRequestActivation } = {}) {
         onOpenSettings={handleOpenSettings}
         confirm={confirmAction}
         isCurrentEmpty={editor.isCurrentEmpty}
-        updateBadge={updater.updateActionable}
+        updateBadge={updater.pillVisible}
       />
 
       <main className="main">
@@ -169,6 +169,8 @@ export default function App({ readOnly = false, onRequestActivation } = {}) {
           storeWarnings={storeWarnings.warnings}
           onDismissStoreWarnings={storeWarnings.dismiss}
           updateInfo={updater.updateInfo}
+          showUpdateBanner={updater.bannerVisible}
+          onDismissUpdate={updater.dismissBanner}
           onDownload={updater.handleDownloadUpdate}
           onInstall={updater.handleInstallUpdate}
         />
@@ -180,7 +182,7 @@ export default function App({ readOnly = false, onRequestActivation } = {}) {
           searchInputRef={searchInputRef}
           updateInfo={updater.updateInfo}
           updateBtn={updater.updateBtn}
-          showUpdatePill={updater.updateActionable}
+          showUpdatePill={updater.pillVisible}
           onUpdatePillClick={updater.onUpdatePillClick}
           onOpenReports={handleOpenReports}
           onOpenWhatsNew={firstRun.openWhatsNew}

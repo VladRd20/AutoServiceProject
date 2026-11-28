@@ -10,5 +10,5 @@ export function formatMoney(value) {
 }
 
 export function formatLei(value) {
-  return `${formatMoney(value)} lei`
+  return `${formatMoney(value)}\u00a0lei`
 }

@@ -157,7 +157,7 @@ function FisaForm({ fisa, onChange, errors, autocomplete, onShowVehicleHistory }
               type="text"
               inputMode="numeric"
               maxLength={4}
-              placeholder="2018"
+              placeholder="ex: 2018"
               value={fisa.auto.an ?? ''}
               onChange={(e) => setAuto({ an: e.target.value.replace(/\D/g, '') })}
             />
@@ -167,7 +167,7 @@ function FisaForm({ fisa, onChange, errors, autocomplete, onShowVehicleHistory }
               value={fisa.auto.marca}
               onChange={(v) => setAuto({ marca: v })}
               options={marci}
-              placeholder="Dacia"
+              placeholder="ex: Dacia"
               maxLength={64}
             />
           </Field>
@@ -176,7 +176,7 @@ function FisaForm({ fisa, onChange, errors, autocomplete, onShowVehicleHistory }
               value={fisa.auto.model}
               onChange={(v) => setAuto({ model: v })}
               options={modeleCurente}
-              placeholder="Logan"
+              placeholder="ex: Logan"
               maxLength={64}
             />
           </Field>
@@ -195,7 +195,7 @@ function FisaForm({ fisa, onChange, errors, autocomplete, onShowVehicleHistory }
               type="text"
               inputMode="numeric"
               maxLength={5}
-              placeholder="1600"
+              placeholder="ex: 1600"
               value={fisa.auto.capacitate ?? ''}
               onChange={(e) => setAuto({ capacitate: e.target.value.replace(/\D/g, '') })}
             />

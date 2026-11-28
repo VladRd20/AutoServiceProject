@@ -130,6 +130,7 @@
 }
 
 .draft-row em {
+  white-space: nowrap;
   font-style: normal;
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
@@ -153,17 +154,37 @@
 }
 
 .recent-list li {
-  padding: var(--space-2);
+  position: relative;
   border-radius: var(--radius-control);
   background: var(--sidebar-hover);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+}
+
+/* Intreg cardul se deschide la click; actiunile apar la hover / focus. */
+.recent-open {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: var(--space-2);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-control);
+  color: inherit;
+  font: inherit;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.recent-open:hover {
+  background: var(--sidebar-active);
 }
 
 .recent-info {
   display: flex;
   flex-direction: column;
+}
+
+.recent-info > span {
+  display: block;
 }
 
 .recent-info strong {
@@ -179,18 +200,34 @@
 }
 
 .recent-actions {
+  position: absolute;
+  top: 4px;
+  right: 4px;
   display: flex;
-  gap: 6px;
+  gap: 4px;
+  padding: 2px;
+  border-radius: var(--radius-control);
+  background: var(--sidebar-bg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+.recent-list li:hover .recent-actions,
+.recent-list li:focus-within .recent-actions {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .recent-actions button {
   --btn-min-h: 0;
-  flex: 1;
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  letter-spacing: 0;
-  padding: 6px var(--space-1);
-  background: var(--sidebar-bg);
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sidebar-hover);
   color: var(--sidebar-text);
   border: 1px solid var(--sidebar-active);
   box-shadow: none;
@@ -199,6 +236,13 @@
 .recent-actions button:hover {
   background: var(--sidebar-active);
   border-color: var(--sidebar-active);
+}
+
+/* Stergerea e vizibil diferita de celelalte actiuni. */
+.recent-actions .danger-hover {
+  margin-left: 4px;
+  color: var(--red-400);
+  border-color: color-mix(in srgb, var(--red-400) 45%, transparent);
 }
 
 .recent-actions .danger-hover:hover {

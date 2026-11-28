@@ -117,7 +117,7 @@
   /* Sidebar-ul si bara de titlu sunt intunecate in ambele teme */
   --sidebar-bg: light-dark(var(--ink-900), #101216);
   --sidebar-text: #e5e7eb;
-  --sidebar-text-muted: light-dark(var(--gray-400), #7c828d);
+  --sidebar-text-muted: light-dark(var(--gray-400), #8b919c);
   --sidebar-hover: light-dark(var(--ink-800), #1a1d23);
   --sidebar-active: light-dark(var(--ink-700), #262a32);
 

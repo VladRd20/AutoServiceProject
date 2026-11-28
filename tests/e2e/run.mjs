@@ -339,7 +339,7 @@ scenario(9, 'Delete finalized -> trash; Anulează restores; nr not reused', asyn
   const base = r.data.baseName
   await reload(p)
   t.check((await recentItems(p).count()) === 1, 'recent list shows 1')
-  await recentItems(p).first().locator('button[aria-label="Șterge fișa finalizată"]').click()
+  await recentItems(p).first().locator('button[aria-label^="Șterge fișa finalizată"]').click()
   await p.locator('.confirm-dialog .btn-danger').click()
   await waitFor(async () => (await recentItems(p).count()) === 0, { what: 'recent list emptied' })
   t.check(!fs.existsSync(path.join(sb.fiseDir, `${base}.json`)) && !fs.existsSync(path.join(sb.fiseDir, `${base}.pdf`)), 'json+pdf gone from fise/')
