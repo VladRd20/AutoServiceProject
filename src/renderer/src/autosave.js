@@ -48,6 +48,7 @@ export function createAutosaver({
     state = next
     lastError = extra.error || null
     if (next === 'saved') savedAt = now()
+    else if (next === 'error') savedAt = null // dupa un esec nu mai afisam "Salvat HH:MM"
     // `doc`/`id` (doar la o salvare reusita) = ce tocmai s-a scris, ca UI-ul sa
     // poata actualiza local rezumatul fara sa recitesca lista de pe disc.
     onState({ state, error: lastError, savedAt, ...(extra.doc ? { doc: extra.doc, id: extra.id } : {}) })
@@ -140,6 +141,7 @@ export function createAutosaver({
       doc = fisa || null
       savedDoc = clean ? doc : null
       currentId = fisa?.id || null
+      savedAt = null // ora salvarii apartine documentului anterior
       setState(clean && fisa ? 'saved' : 'idle')
     },
 

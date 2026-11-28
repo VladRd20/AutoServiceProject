@@ -201,7 +201,7 @@
 
 .recent-actions {
   position: absolute;
-  top: 4px;
+  bottom: 4px;
   right: 4px;
   display: flex;
   gap: 4px;
@@ -216,6 +216,11 @@
 .recent-list li:hover .recent-actions,
 .recent-list li:focus-within .recent-actions {
   opacity: 1;
+}
+
+/* Spatiul gol din jurul butoanelor lasa click-ul sa treaca la card. */
+.recent-list li:hover .recent-actions button,
+.recent-list li:focus-within .recent-actions button {
   pointer-events: auto;
 }
 
@@ -249,4 +254,24 @@
   color: var(--danger-on);
   background: var(--danger);
   border-color: var(--danger);
+}
+
+/* Ecran tactil: fara hover, actiunile raman vizibile (rand propriu sub card). */
+@media (hover: none) {
+  .recent-list li {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .recent-actions {
+    position: static;
+    opacity: 1;
+    pointer-events: none;
+    padding: 0 var(--space-2) var(--space-2);
+    background: transparent;
+  }
+
+  .recent-actions button {
+    pointer-events: auto;
+  }
 }

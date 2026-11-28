@@ -58,7 +58,7 @@ const recentItems = (page) => page.locator('.recent-list li')
 const recentBtn = async (page, label) => {
   const li = recentItems(page).first()
   await li.hover()
-  return li.locator(`button[aria-label^="${label}"]`)
+  return li.locator(`.recent-actions button[aria-label^="${label}"]`)
 }
 const draftItem = (page, text) => page.locator('.drafts-list li', { hasText: text }).locator('button').first()
 

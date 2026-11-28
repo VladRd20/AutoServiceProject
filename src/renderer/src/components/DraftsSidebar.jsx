@@ -145,7 +145,7 @@ function DraftsSidebar({
                 type="button"
                 className="recent-open"
                 title="Deschide fișa în program (la finalizare, înlocuiește această fișă - nu creează una nouă)"
-                aria-label={`Deschide ${f.auto?.nrInmatriculare || 'fișa'}`}
+                aria-label={`Editează ${f.auto?.nrInmatriculare || 'fișa'}`}
                 onClick={() => onEditRecent(f)}
               >
                 <span className="recent-info">

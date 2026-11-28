@@ -35,7 +35,7 @@ export default function useUpdater({ showToast }) {
       // O eroare in timpul DESCARCARII se arata mereu (utilizatorul a cerut descarcarea).
       if (evt.type === 'error' && !evt.manual) {
         setUpdateInfo((info) => (info.status === 'downloading' ? { ...info, status: 'available' } : info))
-        showToast('error', 'Descărcarea actualizării a eșuat. O poți reîncerca din banner sau din Setări.')
+        showToast('error', 'Descărcarea actualizării a eșuat. O poți reîncerca din butonul de actualizare sau din Setări.')
         return
       }
 

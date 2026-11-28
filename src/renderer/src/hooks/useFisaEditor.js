@@ -44,7 +44,7 @@ export default function useFisaEditor({ readOnly, showToast, initialCheckDone })
       save: (f) => window.serviceAuto.fisa.saveDraft(f),
       onState: ({ state, error, savedAt, doc, id }) => {
         setSaveState(state)
-        if (savedAt) setSavedAt(savedAt)
+        setSavedAt(savedAt)
         if (state === 'error') {
           const msg = error?.message || 'Eroare necunoscută'
           setSaveError(msg)
