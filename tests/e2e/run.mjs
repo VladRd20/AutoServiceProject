@@ -17,7 +17,7 @@ import {
   readDrafts, readFise, jsonFiles, listDir, readJsonFile, tryReadJson, integrityProblems, waitFor, waitDraft, isPdf,
   nameInput, phoneInput, plateInput, marcaInput, modelInput, releaseBtn, section, fillFisa,
   waitSaved, clickFinalize, markFinalize, waitFinalizeDone, ipcFinalize, reload, spawnSecond, errorsOf,
-  settle, waitQuiet, waitForSelector, withTimeout
+  settle, waitQuiet, waitForSelector, withTimeout, dismissModal
 } from './helpers.mjs'
 
 // Subsetul rapid (--smoke): boot (1), fill + autosave (2), reopen/restore (5), finalize + PDF (6),
@@ -863,6 +863,8 @@ scenario(18, 'Line editing keyboard + undo, decimal inputs, store-warning banner
   // --- bannerul de avertismente despre folderul de date
   const banner = p.locator('.store-warning')
   await banner.waitFor({ state: 'visible', timeout: 8000 })
+  // a boot-time modal (first run / What's New) can open beside the banner and hide its buttons from role lookups
+  await dismissModal(p)
   const bannerText = await banner.innerText()
   t.check(/1 copie de sincronizare \(OneDrive\) și 1 număr de fișă duplicat/.test(bannerText), `warning text: ${bannerText}`)
   await banner.getByRole('button', { name: 'Arată detalii' }).click()
