@@ -54,6 +54,12 @@ const newFisa = async (page) => {
   await settle(page)
 }
 const recentItems = (page) => page.locator('.recent-list li')
+// Actiunile unui card recent apar la hover/focus: hover inainte de click.
+const recentBtn = async (page, label) => {
+  const li = recentItems(page).first()
+  await li.hover()
+  return li.locator(`button[aria-label^="${label}"]`)
+}
 const draftItem = (page, text) => page.locator('.drafts-list li', { hasText: text }).locator('button').first()
 
 // ============================================================ 1. boot ======
@@ -339,7 +345,7 @@ scenario(9, 'Delete finalized -> trash; Anulează restores; nr not reused', asyn
   const base = r.data.baseName
   await reload(p)
   t.check((await recentItems(p).count()) === 1, 'recent list shows 1')
-  await recentItems(p).first().locator('button[aria-label^="Șterge fișa finalizată"]').click()
+  await (await recentBtn(p, 'Șterge fișa finalizată')).click()
   await p.locator('.confirm-dialog .btn-danger').click()
   await waitFor(async () => (await recentItems(p).count()) === 0, { what: 'recent list emptied' })
   t.check(!fs.existsSync(path.join(sb.fiseDir, `${base}.json`)) && !fs.existsSync(path.join(sb.fiseDir, `${base}.pdf`)), 'json+pdf gone from fise/')
@@ -373,7 +379,7 @@ scenario(10, 'Edit recent fișă: same file, same nr, history keeps old version'
   const base = r.data.baseName
   const nr = r.data.fisa.nr
   await reload(p)
-  await recentItems(p).first().locator('button[aria-label="Editează"]').click()
+  await (await recentBtn(p, 'Editează')).click()
   await waitFor(async () => (await nameInput(p).inputValue()) === 'Original Name', { what: 'edit form loaded' })
   t.check((await p.locator('h1').innerText()).includes('Editare'), 'title says Editare fișă')
   await nameInput(p).fill('Edited Name')
@@ -393,7 +399,7 @@ scenario(10, 'Edit recent fișă: same file, same nr, history keeps old version'
   }
   t.check(readDrafts(sb).every((d) => !d.client?.nume), 'no leftover edit draft')
   // second edit -> second history entry, still one file
-  await recentItems(p).first().locator('button[aria-label="Editează"]').click()
+  await (await recentBtn(p, 'Editează')).click()
   await waitFor(async () => (await nameInput(p).inputValue()) === 'Edited Name', { what: 'edit form 2' })
   await nameInput(p).fill('Edited Twice')
   await clickFinalize(p)
@@ -417,7 +423,7 @@ scenario('10b', 'Edit an OLD fișă created with "Data curentă": date/filename 
   const h = await launch(sb)
   const p = h.page
   await waitFor(async () => (await recentItems(p).count()) === 1, { what: 'old fișă listed' })
-  await recentItems(p).first().locator('button[aria-label="Editează"]').click()
+  await (await recentBtn(p, 'Editează')).click()
   await waitFor(async () => (await nameInput(p).inputValue()) === 'Old Client', { what: 'edit loaded' })
   await phoneInput(p).fill('0699999999') // trivial correction
   await clickFinalize(p)
