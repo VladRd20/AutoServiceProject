@@ -13,6 +13,16 @@
 
 export const WHATS_NEW = [
   {
+    version: '0.9.5',
+    date: '2026-12-25',
+    titlu: 'Sumar mai scurt și activare mai clară',
+    items: [
+      { tip: 'imbunatatit', text: 'Când fișa nu are reducere, sumarul arată doar piesele, lucrările și totalul final. Butonul „Adaugă reducere” deschide câmpurile de reducere.' },
+      { tip: 'imbunatatit', text: 'Ecranul de activare a licenței este mai clar: cheia se vede mai bine, iar o cheie greșită este marcată cu roșu.' },
+      { tip: 'nou', text: 'Pe ecranul de activare poți apăsa Ctrl+Enter după ce ai lipit cheia.' }
+    ]
+  },
+  {
     version: '0.9.4',
     date: '2026-11-28',
     titlu: 'Câmpuri mai clare și notificări mai liniștite',
