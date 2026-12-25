@@ -8,6 +8,11 @@
   color: var(--text);
 }
 
+.totaluri-comuta {
+  color: var(--text-muted);
+  box-shadow: none;
+}
+
 .totaluri-grid {
   display: grid;
   grid-template-columns: 1.2fr 1fr 0.9fr 1fr 1fr;

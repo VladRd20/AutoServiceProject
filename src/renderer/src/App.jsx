@@ -244,6 +244,7 @@ export default function App({ readOnly = false, onRequestActivation } = {}) {
           onChangeReducerePiese={editor.handleReducerePieseChange}
           onChangeReducereLucrari={editor.handleReducereLucrariChange}
           errors={errors}
+          resetKey={editor.sessionKey}
         />
 
         <ReleaseBar
