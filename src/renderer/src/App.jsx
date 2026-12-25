@@ -27,7 +27,7 @@ import { runStartup } from './startup'
 
 // Radacina de compozitie: leaga hook-urile (starea si fluxurile) de view-uri.
 // Ordinea hook-urilor conteaza (fiecare primeste ce a returnat unul anterior).
-export default function App({ readOnly = false, onRequestActivation } = {}) {
+export default function App({ readOnly = false, onRequestActivation, activationOpen = false } = {}) {
   const { toasts, showToast, closeToast } = useToasts()
   const { confirmState, confirmAction, handleConfirmResult } = useConfirm()
   const updater = useUpdater({ showToast })
@@ -82,7 +82,7 @@ export default function App({ readOnly = false, onRequestActivation } = {}) {
   const searchInputRef = useRef(null)
 
   const modalOpen = Boolean(
-    confirmState || settingsOpen || firstRun.firstRunOpen || reportsOpen || vehicleHistoryQuery || firstRun.whatsNew
+    activationOpen || confirmState || settingsOpen || firstRun.firstRunOpen || reportsOpen || vehicleHistoryQuery || firstRun.whatsNew
   )
   useShortcuts({
     modalOpen,

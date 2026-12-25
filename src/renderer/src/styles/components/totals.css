@@ -8,6 +8,11 @@
   color: var(--text);
 }
 
+/* Antetul pastreaza inaltimea butonului si cand acesta dispare (reducere > 0). */
+.totaluri .card-header {
+  min-height: var(--control-h-sm);
+}
+
 .totaluri-comuta {
   color: var(--text-muted);
   box-shadow: none;

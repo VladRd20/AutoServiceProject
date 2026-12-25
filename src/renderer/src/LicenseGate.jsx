@@ -39,7 +39,7 @@ export default function LicenseGate({ children }) {
   const readOnly = status === 'readonly'
   return (
     <>
-      {React.cloneElement(children, { readOnly, onRequestActivation })}
+      {React.cloneElement(children, { readOnly, onRequestActivation, activationOpen: readOnly && activationOpen })}
       {readOnly && activationOpen && (
         <ActivationScreen
           revoked

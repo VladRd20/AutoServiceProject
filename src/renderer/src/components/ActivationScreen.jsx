@@ -14,7 +14,11 @@ export default function ActivationScreen({ onActivated, revoked, overlay, onClos
   const errorId = `${id}-error`
   // Ca overlay e un dialog (focus tinut inauntru, Escape inchide, focusul revine);
   // ca ecran de prima pornire e o pagina obisnuita (ref ramane gol).
-  const { titleId, dialogProps } = useDialog(dialogRef, { onClose, initialFocus: 'textarea' })
+  // Cat timp cheia se verifica nu se inchide: altfel o eroare n-ar mai fi vazuta.
+  const inchide = () => {
+    if (!activating) onClose?.()
+  }
+  const { titleId, dialogProps } = useDialog(dialogRef, { onClose: inchide, initialFocus: 'textarea' })
 
   useEffect(() => {
     fieldRef.current?.focus()
@@ -53,7 +57,7 @@ export default function ActivationScreen({ onActivated, revoked, overlay, onClos
           </span>
           <span>Service Auto</span>
         </div>
-        <h1 id={titleId}>Activare Service Auto</h1>
+        <h1 id={titleId}>Activare licență</h1>
         {revoked ? (
           <p className="activation-notice">
             Licența curentă a fost revocată. Dacă ai primit o cheie nouă, introdu-o mai jos.
@@ -87,7 +91,7 @@ export default function ActivationScreen({ onActivated, revoked, overlay, onClos
           </p>
           <div className="activation-actions">
             {onClose && (
-              <button type="button" onClick={onClose}>
+              <button type="button" onClick={inchide} disabled={activating}>
                 Închide
               </button>
             )}

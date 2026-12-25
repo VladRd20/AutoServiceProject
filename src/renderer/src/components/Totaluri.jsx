@@ -64,6 +64,8 @@ function Totaluri({
     document.getElementById('reducere-piese')?.focus()
   }, [deschis])
 
+  // Fara aria-expanded: useShortcuts ia orice element focalizat cu aria-expanded="true"
+  // drept lista de completare deschisa si ar ignora Ctrl+Enter. Eticheta spune deja starea.
   function comuta() {
     focusReducereRef.current = !deschis
     setStare({ resetKey, deschis: !deschis })
@@ -74,7 +76,7 @@ function Totaluri({
       <div className="card-header">
         <h2>Sumar</h2>
         {!fortat && (
-          <button type="button" className="btn-sm totaluri-comuta" aria-expanded={deschis} onClick={comuta}>
+          <button type="button" className="btn-sm totaluri-comuta" onClick={comuta}>
             {deschis ? 'Ascunde reducerea' : 'Adaugă reducere'}
           </button>
         )}

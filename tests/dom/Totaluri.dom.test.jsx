@@ -35,7 +35,8 @@ describe('Totaluri', () => {
   it('fara reducere: forma compacta, fara campuri', () => {
     const { container } = render(<Harness />)
     expect(input()).toBeNull()
-    expect(add().getAttribute('aria-expanded')).toBe('false')
+    // useShortcuts ar lua aria-expanded drept lista de completare si ar bloca Ctrl+Enter
+    expect(add().hasAttribute('aria-expanded')).toBe(false)
     const rows = [...container.querySelectorAll('.rand')].map((r) => r.textContent.replace(/\s+/g, ' '))
     expect(rows).toHaveLength(3)
     expect(rows[0]).toMatch(/^Piese.*100/)
